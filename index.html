@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALCONSUL SMS BOMBER 🎲♟️⊀</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+        body { font-family: 'Cairo', sans-serif; background: linear-gradient(135deg, #0a0a0a, #1a0000); color: #ff0000; margin:0; padding:0; text-align:center; }
+        .container { max-width: 600px; margin: 40px auto; padding: 30px; background: rgba(20,0,0,0.95); border: 3px solid #ffd700; border-radius: 15px; box-shadow: 0 0 30px #ff0000; }
+        h1 { color: #ffd700; text-shadow: 0 0 15px #ff0000; }
+        input, button { width: 100%; padding: 15px; margin: 12px 0; font-size: 18px; border-radius: 8px; }
+        input { background: #111; border: 2px solid #ffd700; color: #fff; }
+        button { background: linear-gradient(#ff0000, #aa0000); color: #fff; font-weight: 900; cursor: pointer; border: none; }
+        .log { background: #000; color: #0f0; padding: 15px; margin: 20px 0; height: 300px; overflow-y: auto; text-align: left; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎲♟️⊀ ALCONSUL SMS BOMBER 🎲♟️⊀</h1>
+        <p>HP 255 G7 - Ryzen 5 Edition</p>
+        
+        <input type="text" id="number" placeholder="رقم الضحية (01xxxxxxxxx)" maxlength="11">
+        <input type="number" id="count" placeholder="عدد الرسائل" value="10">
+        <button onclick="startBombing()">🚀 بدء إرسال الرسائل</button>
+        
+        <div class="log" id="log"></div>
+    </div>
+
+    <script>
+        function log(msg, color = '#0f0') {
+            const logEl = document.getElementById('log');
+            logEl.innerHTML += `<span style="color:\( {color}">[ \){new Date().toLocaleTimeString()}] ${msg}</span><br>`;
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        async function startBombing() {
+            const number = document.getElementById('number').value.trim();
+            const count = parseInt(document.getElementById('count').value);
+
+            if (!number || number.length !== 11 || !number.startsWith('01')) {
+                log("❌ رقم غير صحيح! يجب أن يبدأ بـ 01 وطول 11 رقم", '#ff0000');
+                return;
+            }
+
+            log("⚡ بدء الهجوم على الرقم: " + number, '#ffd700');
+
+            for (let i = 1; i <= count; i++) {
+                try {
+                    const res = await fetch('send.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ number: number, count: 1 })
+                    });
+                    const data = await res.text();
+                    log(`✅ رسالة ${i} تم إرسالها بنجاح`, '#00ff00');
+                } catch (e) {
+                    log(`❌ فشل في الرسالة ${i}`, '#ff0000');
+                }
+                await new Promise(r => setTimeout(r, 1800 + Math.random() * 1200));
+            }
+            log("📊 انتهى الهجوم - ALCONSUL Mission Complete", '#ffd700');
+        }
+    </script>
+</body>
+</html>
